@@ -2,7 +2,7 @@
 
 Findings behind `afs16-wrist-rest.scad`, 2026-12-29. Units are mm unless noted.
 
-Confidence: **C** measured by the owner with calipers, **O** given by the owner, **W** published, **M** measured from the photos or video,
+Confidence: **C** measured by the owner, with calipers, **O** given by the owner, **W** published, **M** measured from the photos or video,
 **G** guess or simplification.
 
 ## Dimensions used
@@ -13,7 +13,7 @@ Confidence: **C** measured by the owner with calipers, **O** given by the owner,
 | Lip: case front back to the plexi | 8.8 | C |
 | Height, foam bottom to plexi top | 64.00 | C |
 | Foam bottom to the top of the metal edge | 60.4 | C, from 64.00 - 3.6 |
-| Fillet along the inside corner under the lip | 0.5 radius | M, an estimate |
+| Fillet along the inside corner under the lip | 2.75 radius | C |
 | Clearance under the lip | 0.2 | G |
 | Depth in front of the case | 61.0 | M, follows from the height |
 | Slope | 35.7 degrees from horizontal | M |
@@ -30,13 +30,12 @@ The sections show the case as plain blocks.
   aluminum body with a steel bottom panel. Magnets do not stick to an aluminum front.
 - 2.25" (57.15) is the metal box only. The 3.6 of panel and plexi (C) adds to it, and the foam makes up the rest of the 64.00: 3.25.
 - **Plexi:** 393 wide (C) on a case of 406.4, so about 6.7 of metal shows at each side. The wrist rest is as wide as the case.
-- **Front top edge (M):** the lid ends there in a flat cut edge about 1.5 tall. A bright line along its top suggests a rounding of
-  0.3 to 0.5. The fillet under the lip, along the whole width, uses 0.5. A fillet larger than the case's own radius would keep
-  the back from sitting flat.
+- **Front top edge:** rounded, 2.75 radius (C). The fillet under the lip follows it along the whole width. A fillet larger than the case's own
+  radius would keep the back from sitting flat.
 - The front plate is set back behind the lid's edge. How far was not measured. The wrist rest touches the lid's edge.
 
 ## Measuring from the video (M)
-Only the fillet radius still comes from the video. Scale: the dime, 17.91 across, about 264 px. The bare metal then measures 57.4 against 57.15.
+No case dimension in the model comes from the video any more. Scale: the dime, 17.91 across, about 264 px. The bare metal then measures 57.4 against 57.15.
 
 The calipers replaced the other figures, and show how far to trust the video:
 
@@ -45,9 +44,10 @@ The calipers replaced the other figures, and show how far to trust the video:
 | Foam bottom to the metal edge | 61.45 | 60.4 |
 | Metal edge to plexi top | 3.35 | 3.6 |
 | Case front to the plexi | 3.7 | 8.8 |
+| Radius of the front top edge | 0.5 | 2.75 |
 
 - The setback was worked out from how the plexi's apparent height changed as the camera moved. The camera's height and distance were
-  estimates, and evidently wrong. Do not use the video for anything behind the front of the case.
+  estimates, and evidently wrong. Do not take case dimensions from the video.
 - The foam read about 4.3 thick, against 3.25. Why is not known.
 
 Not corrected: the dime's face is 1.35 nearer the camera than the plate it lies on.

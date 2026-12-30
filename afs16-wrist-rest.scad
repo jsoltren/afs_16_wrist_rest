@@ -8,8 +8,7 @@ width     = 16 * 25.4; // 16.00", the full width of the case; a half is 8.00"
 height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipers)
 stack     = 3.6;       // top of the metal edge to the top of the plexi (calipers)
 lip       = 8.8;       // front of the case back to the edge of the plexi (calipers)
-edge_r    = 0.5;       // fillet along the inside corner under the lip = radius of the case's front top edge
-                       // (estimated from the video; do not make it larger than the case's own radius)
+edge_r    = 2.75;      // fillet along the inside corner under the lip = radius of the case's front top edge (measured)
 clearance = 0.2;       // gap between the lip and the metal
 test_len  = 15;        // length of the fit test
 

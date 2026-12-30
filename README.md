@@ -16,16 +16,15 @@ Where the numbers come from is in [RESEARCH.md](RESEARCH.md).
 There are no magnet holes. The case is steel; newer AFS 16 cases are aluminum, and magnets do not stick to that.
 
 ## 1. Check the fit
-The height, the lip depth and the plexi's height above the metal are caliper measurements. The radius of the case's front top edge is only
-estimated from a video, so print `fit-test.stl` first (24 minutes, 15 g). Hold it against the front of the case, both standing on a table.
+All the case dimensions are measured, but nothing has been printed yet, so print `fit-test.stl` first (24 minutes, 15 g). Hold it against the front of the case, both standing on a table.
 
 | If | Change | Now |
 |---|---|---|
 | the top is above or below the plexi | `height`: foam bottom to plexi top | 64.0 |
 | the lip rests on the metal and lifts the bottom off the table, or the gap under it is large | `stack`: metal edge to plexi top | 3.6 |
 | the lip hits the plexi before the back touches the case, or stops short of it | `lip`: case front to plexi edge | 8.8 |
-| the back does not sit flat because the inside corner catches on the metal edge | `edge_r`: fillet under the lip, smaller | 0.5 |
-| the case's edge is visibly rounder than the fillet | `edge_r`, up to the radius of the case's edge | 0.5 |
+| the back does not sit flat because the inside corner catches on the metal edge | `edge_r`: fillet under the lip, smaller | 2.75 |
+| the case's edge is visibly rounder than the fillet | `edge_r`, up to the radius of the case's edge | 2.75 |
 
 Then export again with your numbers, or edit them at the top of the `.scad`:
 
