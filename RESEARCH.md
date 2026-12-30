@@ -84,6 +84,8 @@ are straight to within 0.2 px.
 
 ![Hori outline over the photo](docs/profile-overlay.png)
 
+Product photo: [ArcadeShock.com](https://arcadeshock.com). The red outline is added.
+
 - **One scale for both directions**, so angles and proportions are the Hori's. The Hori's body height (385.6 px) becomes 64.0.
 - **The flat strip is the one difference.** On the Hori it is 3.8 deep at this scale, and ends against the metal top panel. Here it has to reach over
   8.8 of case, so it is 8.8 deep. The slope starts at the front of the case: any farther back and it would cut into the lip.
@@ -100,4 +102,5 @@ Left out: the rubber feet, the small screw hole in the front face, and the seams
 2. Focus Attack, blank plexi cover for the AFS 16" Noir: https://focusattack.com/blank-plexi-cover-for-allfightsticks-16-noir-panel
 3. Radial Magnet, N35 disc 12 x 2, 2.80 lb: https://radialmagnet.com/our-magnets/neodymium-magnet-disk-n35-12mm-x-2mma/ (search summary only)
 4. RS Components, Eclipse magnet 12 x 2, 1.51 kg: https://uk.rs-online.com/web/p/neodymium-magnets/8734978 (search summary only)
-5. The owner's video and Hori photos: `IMG_2546.MOV`, `hori-fighting-edge-profile-view.jpg`, `003_...jpg`, `FE4_...jpg`. Not in the repository.
+5. Hori product photos, from ArcadeShock.com: `hori-fighting-edge-profile-view.jpg`, `003_...jpg`, `FE4_...jpg`. The originals are not in the repository.
+6. The owner's video of the case: `IMG_2546.MOV`. Not in the repository.
