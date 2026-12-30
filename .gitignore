@@ -1,0 +1,6 @@
+# Source media stays local: large, and the video has location data
+*.MOV
+*.jpg
+# macOS metadata files
+._*
+.DS_Store
