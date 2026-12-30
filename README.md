@@ -65,3 +65,9 @@ Estimates from Bambu Studio 2.9.2 for a Bambu X1C: 0.20mm Standard, 0.4 mm nozzl
 3. Hook the lip over the metal edge and let the magnets pull the back against the case.
 
 Do not lift the stick by the wrist rest: eight magnets do not hold its 9.2 lb.
+
+## License
+- **Models and documents** (the STLs, `docs/`, README and RESEARCH): CC BY 4.0, see `LICENSE`.
+- **Code** (`afs16-wrist-rest.scad`): MIT, see `LICENSE-CODE`.
+- **Not covered:** the Hori product photo in `docs/profile-overlay.png` belongs to Hori. Hori, Fighting Edge and AllFightSticks are names of their
+  owners. This project is not connected with or endorsed by them.
