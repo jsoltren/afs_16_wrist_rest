@@ -9,6 +9,7 @@ height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipe
 stack     = 3.6;       // top of the metal edge to the top of the plexi (calipers)
 lip       = 8.8;       // front of the case back to the edge of the plexi (calipers)
 edge_r    = 2.75;      // fillet along the inside corner under the lip = radius of the case's front top edge (measured)
+crest_r   = 3;         // radius on the top edge, where the slope meets the flat top
 clearance = 0.2;       // gap between the lip and the metal
 
 // Magnets: discs glued into pockets in the back, against the steel front of the case
@@ -46,10 +47,15 @@ toe_r = px_toe_r * s;
 front_angle = atan2(nose[1] - toe[1], nose[0] - toe[0]);   // ~80 degrees
 toe_c = [toe[0] + toe_r / tan(front_angle / 2), toe_r];
 
+slope_angle = atan2(height - nose[1], -nose[0]);   // ~36 degrees
+crest_c = [crest_r * tan(slope_angle / 2), height - crest_r];
+
 // Side view (Y, Z), with the flat top carried back to the plexi.
 module outline() {
     polygon(concat(
-        [[lip, 0], [lip, height], [0, height], nose],
+        [[lip, 0], [lip, height]],
+        [for (i = [0:12]) let (a = 90 + slope_angle * i / 12) crest_c + crest_r * [cos(a), sin(a)]],
+        [nose],
         [for (i = [0:12])
             let (a = 90 + front_angle + (180 - front_angle) * i / 12)
             toe_c + toe_r * [cos(a), sin(a)]]
@@ -117,7 +123,7 @@ module right_half(length, magnets) { mirror([1, 0, 0]) right_half_unmirrored(len
 
 echo(height = height, metal_top = metal_top, depth_in_front = -toe[0], lip_thickness = stack - clearance,
      nose_height = nose[1], front_angle = front_angle,
-     slope_angle = atan2(height - nose[1], -nose[0]));
+     slope_angle = slope_angle);
 
 half = width / 2;
 if (part == "full")       rotate([90, 0, 90]) body(width, concat(magnet_x, [for (x = magnet_x) width - x]));

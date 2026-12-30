@@ -36,6 +36,8 @@ magnets do not stick to those.
 
 Change the numbers at the top of the `.scad`, then export again.
 
+The top edge under the wrist has a 3 mm radius. For a softer edge, raise `crest_r`: 10 gives a rounded band about 6 mm wide.
+
 ## 2. Export
     openscad -o afs16-wrist-rest-left.stl -D 'part="left"' afs16-wrist-rest.scad
     openscad -o afs16-wrist-rest-right.stl -D 'part="right"' afs16-wrist-rest.scad
