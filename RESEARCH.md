@@ -39,24 +39,24 @@ The sections show the case as plain blocks.
 ## Magnets
 12 x 2.0 neodymium discs (O), glued into pockets in the back, against the front of the case.
 
-| Gap to the steel | One magnet | Four | Six |
-|---|---|---|---|
-| 0, bare steel | 1.4 kg | 5.6 | 8.4 |
-| 0.1, the depth the pocket leaves | 1.1 kg | 4.5 | 6.8 |
-| 0.2, with some paint too | 1.0 kg | 3.9 | 5.8 |
-| 0.5, a poor fit | 0.7 kg | 2.7 | 4.1 |
+| Gap to the steel | One magnet | Four | Six | Eight |
+|---|---|---|---|---|
+| 0, bare steel | 1.4 kg | 5.6 | 8.4 | 11.2 |
+| 0.1, the depth the pocket leaves | 1.1 kg | 4.5 | 6.8 | 9.0 |
+| 0.2, with some paint too | 1.0 kg | 3.9 | 5.8 | 7.8 |
+| 0.5, a poor fit | 0.7 kg | 2.7 | 4.1 | 5.5 |
 
 - **Where from:** two shops list 1.27 kg [3] and 1.51 kg [4] for an N35 magnet of this size (W); the table starts from their middle. The drop
   with the gap is calculated from the field of a magnetized disc and its mirror image in thick steel. The case is thinner steel, so real
   figures may be lower. The grade of the owner's magnets is not known.
 - **What they have to do (G):** not much. The lip rests on the case and carries the weight, about 0.3 kg, and the weight swings the bottom
   toward the case. The magnets resist wrists dragging the rest toward the player, guessed at up to 2 kg, and sideways.
-- **Sideways is the weak direction:** magnets hold there only by friction, about a fifth of the pull (G). Four give about 0.8 kg, six 1.2.
-- **Decision: six pockets, three per half.** Four would do with a good fit. Six still pull about 4 kg if the fit is poor, and leave each half with
-  a magnet near the joint, where it could otherwise open up.
-- **Position:** 38 above the table, on the flat part of the steel, and 25, 101.6 and 178.2 from each outer end. High enough to resist a
+- **Sideways is the weak direction:** magnets hold there only by friction, about a fifth of the pull (G). Four give about 0.8 kg, six 1.2, eight 1.6.
+- **Decision: eight, four per half** (O). Four would do with a good fit; eight still pull over 5 kg if the fit is poor.
+- **Position:** 38 above the table, on the flat part of the steel, and 25, 76, 127 and 178 from each outer end. High enough to resist a
   pull at the top of the slope, and not so high that the bottom could swing out easily.
-- **Not for carrying:** do not lift the stick by the wrist rest.
+- **Not for carrying:** do not lift the stick by the wrist rest. It weighs 9.2 lb (O), and lifting it level would take about 20 magnets just to
+  break even (G): they hold sideways only by friction, and the stick's weight pries the top open.
 
 ## Joint (G)
 - A tapered tenon on the left half, 14 long, in a socket in the right half. Each side leans in by 0.7, so it centers itself.

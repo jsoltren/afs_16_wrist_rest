@@ -17,7 +17,7 @@ the steel front of the case. **Nothing has been test-printed yet.** Where the nu
 
 Left and right are as seen by the player.
 
-**Also needed:** 6 neodymium magnets, 12 mm across and 2.0 mm thick, and glue (epoxy or super glue). Newer AFS 16 cases are aluminum:
+**Also needed:** 8 neodymium magnets, 12 mm across and 2.0 mm thick, and glue (epoxy or super glue). Newer AFS 16 cases are aluminum:
 magnets do not stick to those.
 
 ## 1. Print the fit test
@@ -64,4 +64,4 @@ Estimates from Bambu Studio 2.9.2 for a Bambu X1C: 0.20mm Standard, 0.4 mm nozzl
    for a permanent one, put a thin coat on the tenon and press the halves together on a flat surface.
 3. Hook the lip over the metal edge and let the magnets pull the back against the case.
 
-Four magnets are enough if they sit close to the steel: leave the middle pocket of each half empty.
+Do not lift the stick by the wrist rest: eight magnets do not hold its 9.2 lb.

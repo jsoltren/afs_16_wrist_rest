@@ -18,7 +18,7 @@ magnet_t     = 2.0;    // magnet thickness
 pocket_play  = 0.3;    // added to the diameter
 pocket_sink  = 0.1;    // how far the magnet sits below the back face, for glue
 magnet_z     = 38;     // height of the magnet centers
-magnet_x     = [25, 101.6, 178.2];  // from the outer end of each half: 3 per half, 6 in all
+magnet_x     = [25, 76, 127, 178];  // from the outer end of each half: 4 per half, 8 in all
 
 // Joint: a tapered tenon on the left half, a socket in the right half
 tenon_len    = 14;
