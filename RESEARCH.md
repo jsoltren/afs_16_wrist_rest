@@ -20,7 +20,7 @@ Confidence: **C** measured by the owner, with calipers, **O** given by the owner
 | Slope | 35.7 degrees from horizontal | M |
 | Front face | 80.0 degrees from horizontal (leans back 10.0), 23.0 tall | M |
 | Angle between the slope and the front face, inside | 135.7 degrees | from the two above |
-| Radius, top edge where the slope meets the flat | 3 | O |
+| Radius, top edge where the slope meets the flat | 4 | O |
 | Radius, bottom front edge | 0.7 | M, rough: 4 px in the photo |
 
 ![Sections through the wrist rest and the case](docs/section.png)
@@ -87,8 +87,8 @@ are straight to within 0.2 px.
 - **One scale for both directions**, so angles and proportions are the Hori's. The Hori's body height (385.6 px) becomes 64.0.
 - **The flat strip is the one difference.** On the Hori it is 3.8 deep at this scale, and ends against the metal top panel. Here it has to reach over
   8.8 of case, so it is 8.8 deep. The slope starts at the front of the case: any farther back and it would cut into the lip.
-- **The top edge is rounded**, 3 radius, unlike the Hori's: many Hori users complain that it is sharp there (O). The angle is shallow, so the rounded band is only
-  about 2 wide.
+- **The top edge is rounded**, 4 radius, unlike the Hori's: many Hori users complain that it is sharp there (O). The angle is shallow, so the rounded band is only
+  about 2.5 wide.
 - The two photos from above (`003_...jpg`, `FE4_...jpg`) show the same flat faces and sharp crease. They were compared by eye, not measured.
 - **Size against the real Hori (G):** about 13% larger. This assumes that the joystick ball is the usual 35. No published dimensions
   for the Fighting Edge turned up in one search; other Hori sticks' figures do not apply.

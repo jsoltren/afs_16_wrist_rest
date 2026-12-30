@@ -9,7 +9,7 @@ height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipe
 stack     = 3.6;       // top of the metal edge to the top of the plexi (calipers)
 lip       = 8.8;       // front of the case back to the edge of the plexi (calipers)
 edge_r    = 2.75;      // fillet along the inside corner under the lip = radius of the case's front top edge (measured)
-crest_r   = 3;         // radius on the top edge, where the slope meets the flat top
+crest_r   = 4;         // radius on the top edge, where the slope meets the flat top
 clearance = 0.2;       // gap between the lip and the metal
 
 // Magnets: discs glued into pockets in the back, against the steel front of the case
