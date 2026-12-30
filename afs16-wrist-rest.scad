@@ -2,13 +2,14 @@
 // The top goes over the front metal edge of the case and butts against the plexiglass.
 // Units: mm.  X = width of the stick, Y = depth (0 = front of the case, + = over the case), Z = height.
 
-part = "full";         // [full, left, right, test]  left, right and test stand on their outer end, ready to print
+part = "full";         // [full, half, test]  half and test stand on end, ready to print
 
-width     = 16 * 25.4; // full width of the case (406.4)
+width     = 16 * 25.4; // 16.00", the full width of the case; a half is 8.00"
 height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipers)
 stack     = 3.6;       // top of the metal edge to the top of the plexi (calipers)
 lip       = 8.8;       // front of the case back to the edge of the plexi (calipers)
-corner_r  = 3.65;      // outside radius of the case's top left and right corners (from the video)
+edge_r    = 0.5;       // fillet along the inside corner under the lip = radius of the case's front top edge
+                       // (estimated from the video; do not make it larger than the case's own radius)
 clearance = 0.2;       // gap between the lip and the metal
 test_len  = 15;        // length of the fit test
 
@@ -42,38 +43,25 @@ module outline() {
     ));
 }
 
-// Front view (X, Z) of the space the case needs: rounded top corners, so the lip is filleted to follow them.
-module case_front() {
-    zc = metal_top - corner_r;
-    r  = corner_r + clearance;
-    a0 = acos(corner_r / r);   // where the enlarged arc meets the side of the case
+// Side view of the space the case needs. Its front top edge is rounded, which fillets the inside corner under the lip.
+module case_space() {
+    z = metal_top + clearance;
     polygon(concat(
-        [[-1, -1], [-1, zc + r * sin(a0)]],
-        [for (i = [0:24]) let (a = 180 - a0 - (90 - a0) * i / 24) [corner_r + r * cos(a), zc + r * sin(a)]],
-        [for (i = [0:24]) let (a = 90 - (90 - a0) * i / 24) [width - corner_r + r * cos(a), zc + r * sin(a)]],
-        [[width + 1, zc + r * sin(a0)], [width + 1, -1]]
+        [[0, -1]],
+        [for (i = [0:12]) let (a = 180 - 90 * i / 12) [edge_r + edge_r * cos(a), z - edge_r + edge_r * sin(a)]],
+        [[lip + 1, z], [lip + 1, -1]]
     ));
 }
 
-module wrist_rest() {
-    difference() {
-        rotate([90, 0, 90]) linear_extrude(height = width) outline();
-        translate([0, lip + 1, 0]) rotate([90, 0, 0]) linear_extrude(height = lip + 1) case_front();
-    }
-}
-
-module piece(x0, x1) {
-    intersection() {
-        wrist_rest();
-        translate([x0, -200, -1]) cube([x1 - x0, 300, height + 2]);
-    }
+module piece(length) {
+    linear_extrude(height = length) difference() { outline(); case_space(); }
 }
 
 echo(height = height, metal_top = metal_top, depth_in_front = -toe[0], lip_thickness = stack - clearance,
-     nose_height = nose[1], front_angle = front_angle);
+     nose_height = nose[1], front_angle = front_angle,
+     slope_angle = atan2(height - nose[1], -nose[0]));
 
-if (part == "full")       wrist_rest();
-else if (part == "left")  rotate([0, -90, 0]) piece(0, width / 2);
-else if (part == "right") rotate([0, 90, 0]) translate([-width, 0, 0]) piece(width / 2, width);
-else if (part == "test")  rotate([0, -90, 0]) piece(0, test_len);
-else assert(false, "part must be full, left, right or test");
+if (part == "full")      rotate([90, 0, 90]) piece(width);
+else if (part == "half") piece(width / 2);
+else if (part == "test") piece(test_len);
+else assert(false, "part must be full, half or test");

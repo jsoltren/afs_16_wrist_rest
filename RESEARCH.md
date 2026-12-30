@@ -8,16 +8,17 @@ Confidence: **C** measured by the owner with calipers, **O** given by the owner,
 ## Dimensions used
 | Item | Value | From |
 |---|---|---|
-| Width | 406.4 (16") | O, W [1] |
+| Width | 406.4 (16.00"); each half 203.2 (8.00") | O, W [1] |
 | Metal edge to plexi top | 3.6 | C |
 | Lip: case front back to the plexi | 8.8 | C |
 | Height, foam bottom to plexi top | 64.00 | C |
 | Foam bottom to the top of the metal edge | 60.4 | C, from 64.00 - 3.6 |
-| Radius of the case's top left and right corners | 3.65 | M |
+| Fillet along the inside corner under the lip | 0.5 radius | M, an estimate |
 | Clearance under the lip | 0.2 | G |
 | Depth in front of the case | 61.0 | M, follows from the height |
-| Slope | 35.75 degrees from horizontal | M |
-| Front face | 80 degrees, 23.0 tall | M |
+| Slope | 35.7 degrees from horizontal | M |
+| Front face | 80.0 degrees from horizontal (leans back 10.0), 23.0 tall | M |
+| Angle between the slope and the front face, inside | 135.7 degrees | from the two above |
 | Radius, bottom front edge | 0.7 | M, rough: 4 px in the photo |
 
 ![Sections through the wrist rest and the case](docs/section.png)
@@ -28,13 +29,14 @@ The sections show the case as plain blocks.
 - **Steel** (O). Newer AFS 16 cases are aluminum (O). That explains the sources: Focus Attack [2] says steel, a shop listing [1] says
   aluminum body with a steel bottom panel. Magnets do not stick to an aluminum front.
 - 2.25" (57.15) is the metal box only. The 3.6 of panel and plexi (C) adds to it, and the foam makes up the rest of the 64.00: 3.25.
-- **Corners (M):** seen from the front, the top left and right corners are rounded where the lid is bent. Five level frames fit an arc of 3.61 to
-  3.68 radius, to within 0.3 px (median). Only the right corner is in the video; the left is assumed to be the same.
-- **The lip follows them:** its underside is filleted to the same arc, 0.2 away, so there is no open wedge at the ends.
+- **Plexi:** 393 wide (C) on a case of 406.4, so about 6.7 of metal shows at each side. The wrist rest is as wide as the case.
+- **Front top edge (M):** the lid ends there in a flat cut edge about 1.5 tall. A bright line along its top suggests a rounding of
+  0.3 to 0.5. The fillet under the lip, along the whole width, uses 0.5. A fillet larger than the case's own radius would keep
+  the back from sitting flat.
 - The front plate is set back behind the lid's edge. How far was not measured. The wrist rest touches the lid's edge.
 
 ## Measuring from the video (M)
-Only the corner radius still comes from the video. Scale: the dime, 17.91 across, about 264 px. The bare metal then measures 57.4 against 57.15.
+Only the fillet radius still comes from the video. Scale: the dime, 17.91 across, about 264 px. The bare metal then measures 57.4 against 57.15.
 
 The calipers replaced the other figures, and show how far to trust the video:
 
