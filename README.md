@@ -1,56 +1,65 @@
 # Wrist rest for the AllFightSticks 16" case
 
 A wrist rest with the front profile of the Hori Fighting Edge, as wide as the case. The top goes over the front metal edge and butts
-against the plexiglass, level with it. The bottom is level with the foam pad. **Nothing has been test-printed yet.**
-Where the numbers come from is in [RESEARCH.md](RESEARCH.md).
+against the plexiglass, level with it. The bottom is level with the foam pad. It comes in two halves that plug together, and magnets hold it to
+the steel front of the case. **Nothing has been test-printed yet.** Where the numbers come from is in [RESEARCH.md](RESEARCH.md).
 
 ![Section through the wrist rest and the case](docs/section.png)
+![The two halves](docs/halves.png)
 
 | File | What it is |
 |---|---|
-| `afs16-wrist-rest.stl` | the whole wrist rest: 16.00" (406.4) wide, 69.8 deep with the lip, 64.0 high (mm) |
-| `afs16-wrist-rest-half.stl` | half the width, 8.00" (203.2), for a 256 mm bed: print two. It stands on end, ready to print |
-| `fit-test.stl` | a 15 mm slice, to check the fit first |
+| `afs16-wrist-rest-left.stl` | left half, 8.00" wide plus a 14 mm tenon |
+| `afs16-wrist-rest-right.stl` | right half, 8.00" wide, with the socket |
+| `fit-test.stl` | two short slices with the tenon, the socket and one magnet pocket, to check every fit first |
+| `afs16-wrist-rest.stl` | one piece, 16.00" (406.4 mm) wide, for a printer that can take it |
 | `afs16-wrist-rest.scad` | parametric source |
 
-There are no magnet holes. The case is steel; newer AFS 16 cases are aluminum, and magnets do not stick to that.
+Left and right are as seen by the player.
 
-## 1. Check the fit
-All the case dimensions are measured, but nothing has been printed yet, so print `fit-test.stl` first (24 minutes, 15 g). Hold it against the front of the case, both standing on a table.
+**Also needed:** 6 neodymium magnets, 12 mm across and 2.0 mm thick, and glue (epoxy or super glue). Newer AFS 16 cases are aluminum:
+magnets do not stick to those.
 
-| If | Change | Now |
-|---|---|---|
-| the top is above or below the plexi | `height`: foam bottom to plexi top | 64.0 |
-| the lip rests on the metal and lifts the bottom off the table, or the gap under it is large | `stack`: metal edge to plexi top | 3.6 |
-| the lip hits the plexi before the back touches the case, or stops short of it | `lip`: case front to plexi edge | 8.8 |
-| the back does not sit flat because the inside corner catches on the metal edge | `edge_r`: fillet under the lip, smaller | 2.75 |
-| the case's edge is visibly rounder than the fillet | `edge_r`, up to the radius of the case's edge | 2.75 |
+## 1. Print the fit test
+`fit-test.stl` takes 45 minutes and 29 g. Check three things:
 
-Then export again with your numbers, or edit them at the top of the `.scad`:
+| Check | If not | Change | Now |
+|---|---|---|---|
+| **Joint:** pushes together by hand, faces touching, no wobble | will not close | `joint_play`, larger | 0.15 |
+| | wobbles | `rib`, larger | 0.2 |
+| **Magnet:** drops in and sits just below the surface | too tight | `pocket_play`, larger | 0.3 |
+| | sticks out | `pocket_sink`, larger | 0.1 |
+| **Case:** top level with the plexi | too high or low | `height`: foam bottom to plexi top | 64.0 |
+| lip clears the metal, bottom on the table | lip rests on the metal | `stack`: metal edge to plexi top, smaller | 3.6 |
+| lip meets the plexi as the back meets the case | hits first, or stops short | `lip`: case front to plexi edge | 8.8 |
+| back sits flat against the steel | inside corner catches | `edge_r`: fillet under the lip, smaller | 2.75 |
 
-    openscad -o fit-test.stl -D 'part="test"' -D height=64.0 afs16-wrist-rest.scad
-
-The profile keeps the Hori's proportions at any height.
+Change the numbers at the top of the `.scad`, then export again.
 
 ## 2. Export
+    openscad -o afs16-wrist-rest-left.stl -D 'part="left"' afs16-wrist-rest.scad
+    openscad -o afs16-wrist-rest-right.stl -D 'part="right"' afs16-wrist-rest.scad
+    openscad -o fit-test.stl -D 'part="test"' afs16-wrist-rest.scad
     openscad -o afs16-wrist-rest.stl afs16-wrist-rest.scad
-    openscad -o afs16-wrist-rest-half.stl -D 'part="half"' afs16-wrist-rest.scad
 
-## 3. Print
-For a Bambu X1C, print `afs16-wrist-rest-half.stl` twice: the full width does not fit the bed, not even diagonally.
+`part="clash"` exports only what overlaps when the halves are together. It should be six slivers, the ribs.
 
-**Print it the way the STL stands**, on its end. Then the lip needs no supports and the slope has no stair-steps.
-It is tall, so add a brim. The two halves are identical and either end can be the joint.
+## 3. Print the halves
+**Print them the way the STLs stand**, joint end up. Nothing needs supports, and the slope has no stair-steps. They are tall, so add a brim.
 
-Estimates from Bambu Studio 2.9.2: 0.20mm Standard, 0.4 mm nozzle, Bambu PLA Basic, 15% infill, no supports.
+Estimates from Bambu Studio 2.9.2 for a Bambu X1C: 0.20mm Standard, 0.4 mm nozzle, Bambu PLA Basic, 15% infill, no supports.
 
 | Part | Time | Plastic |
 |---|---|---|
-| half, each | 2.5 h | 145 g |
-| fit test | 24 min | 15 g |
+| left | 2.7 h | 149 g |
+| right | 2.6 h | 145 g |
+| fit test | 45 min | 29 g |
 
-For the magnets, add walls or infill around the holes: the default is 2 walls and 15% infill.
+## 4. Put it together
+1. Glue a magnet into each pocket and let it set. The pull of the case is outward, so the glue does the holding. Which way the poles face
+   does not matter against steel. Keep the magnets apart while the glue is wet.
+2. Push the halves together. Small ribs on the tenon crush slightly and take up the play. The joint is meant to hold without glue;
+   for a permanent one, put a thin coat on the tenon and press the halves together on a flat surface.
+3. Hook the lip over the metal edge and let the magnets pull the back against the case.
 
-## 4. Join and fit
-1. Glue the halves end to end on a flat surface, with the backs against a straightedge. Sand the joint ends flat first if they need it.
-2. Set the wrist rest in front of the case, with the lip over the metal edge and against the plexi.
+Four magnets are enough if they sit close to the steel: leave the middle pocket of each half empty.

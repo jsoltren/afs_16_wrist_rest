@@ -2,7 +2,7 @@
 // The top goes over the front metal edge of the case and butts against the plexiglass.
 // Units: mm.  X = width of the stick, Y = depth (0 = front of the case, + = over the case), Z = height.
 
-part = "full";         // [full, half, test]  half and test stand on end, ready to print
+part = "full";         // [full, left, right, test, clash]  left, right and test stand on end, ready to print
 
 width     = 16 * 25.4; // 16.00", the full width of the case; a half is 8.00"
 height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipers)
@@ -10,7 +10,21 @@ stack     = 3.6;       // top of the metal edge to the top of the plexi (caliper
 lip       = 8.8;       // front of the case back to the edge of the plexi (calipers)
 edge_r    = 2.75;      // fillet along the inside corner under the lip = radius of the case's front top edge (measured)
 clearance = 0.2;       // gap between the lip and the metal
-test_len  = 15;        // length of the fit test
+
+// Magnets: discs glued into pockets in the back, against the steel front of the case
+magnet_d     = 12;     // magnet diameter
+magnet_t     = 2.0;    // magnet thickness
+pocket_play  = 0.3;    // added to the diameter
+pocket_sink  = 0.1;    // how far the magnet sits below the back face, for glue
+magnet_z     = 38;     // height of the magnet centers
+magnet_x     = [25, 101.6, 178.2];  // from the outer end of each half: 3 per half, 6 in all
+
+// Joint: a tapered tenon on the left half, a socket in the right half
+tenon_len    = 14;
+tenon_inset  = 10;     // wall around the socket
+tenon_taper  = 0.7;    // how much each side leans in over the length
+joint_play   = 0.15;   // gap per side when seated     ** raise this if the test joint will not close **
+rib          = 0.2;    // height of the small ribs on the tenon that take up the gap
 
 metal_top = height - stack;   // bottom of the foam pad to the top of the metal edge
 
@@ -52,15 +66,64 @@ module case_space() {
     ));
 }
 
-module piece(length) {
-    linear_extrude(height = length) difference() { outline(); case_space(); }
+module section() { difference() { outline(); case_space(); } }
+
+// Everything below is built standing up: the profile lies in the XY plane and the outer end is at Z = 0.
+module body(length, magnets) {
+    difference() {
+        linear_extrude(height = length) section();
+        for (x = magnets) translate([0, magnet_z, x]) rotate([0, -90, 0])
+            translate([0, 0, -1]) cylinder(d = magnet_d + pocket_play, h = magnet_t + pocket_sink + 1, $fn = 96);
+    }
 }
+
+// Tenon cross-section, "in" mm inside the outline of the body. The lip is too thin to reach it.
+module tenon_2d(in) { offset(r = 3, $fn = 48) offset(delta = -in - 3) section(); }
+
+module tenon(play, length) {
+    lean = tenon_taper * length / tenon_len;
+    hull() {
+        linear_extrude(height = 0.01) tenon_2d(tenon_inset - play);
+        translate([0, 0, length - 0.01]) linear_extrude(height = 0.01) tenon_2d(tenon_inset + lean - play);
+    }
+}
+
+// Ribs: points on the outline, moved in by the inset, with the outward normal of that side
+slope_n = [-(height - nose[1]), -nose[0]] / norm([height - nose[1], nose[0]]);
+rib_at = [[[0, 20], [1, 0]], [[0, 34], [1, 0]],                          // back
+          [[-20, 0], [0, -1]], [[-42, 0], [0, -1]],                      // bottom
+          [nose * 0.45 + [0, height] * 0.55, slope_n], [nose * 0.75 + [0, height] * 0.25, slope_n]];  // slope
+module ribs() {
+    r = 0.6; l = tenon_len - 2;
+    for (q = rib_at) let (n = q[1], p = q[0] - n * (tenon_inset + r - rib)) hull() {
+        translate(p) cylinder(r = r, h = 0.01, $fn = 24);
+        translate(concat(p - n * tenon_taper * l / tenon_len, l)) cylinder(r = r, h = 0.01, $fn = 24);
+    }
+}
+
+module left_half(length, magnets) {
+    body(length, magnets);
+    translate([0, 0, length - 0.01]) { tenon(0, tenon_len + 0.01); ribs(); }
+}
+
+// Built like the left half, with a socket. Mirrored for printing, because its outer end is the other one.
+module right_half_unmirrored(length, magnets) {
+    difference() {
+        body(length, magnets);
+        translate([0, 0, length]) mirror([0, 0, 1]) translate([0, 0, -0.01]) tenon(joint_play, tenon_len + 0.6);
+    }
+}
+module right_half(length, magnets) { mirror([1, 0, 0]) right_half_unmirrored(length, magnets); }
 
 echo(height = height, metal_top = metal_top, depth_in_front = -toe[0], lip_thickness = stack - clearance,
      nose_height = nose[1], front_angle = front_angle,
      slope_angle = atan2(height - nose[1], -nose[0]));
 
-if (part == "full")      rotate([90, 0, 90]) piece(width);
-else if (part == "half") piece(width / 2);
-else if (part == "test") piece(test_len);
-else assert(false, "part must be full, half or test");
+half = width / 2;
+if (part == "full")       rotate([90, 0, 90]) body(width, concat(magnet_x, [for (x = magnet_x) width - x]));
+else if (part == "left")  left_half(half, magnet_x);
+else if (part == "right") right_half(half, magnet_x);
+else if (part == "test") { left_half(6, []); translate([25, 0, 0]) right_half(18, [9]); }
+else if (part == "clash") // what overlaps when the halves are together: should be slivers of rib only
+    intersection() { left_half(half, []); translate([0, 0, width]) mirror([0, 0, 1]) right_half_unmirrored(half, []); }
+else assert(false, "part must be full, left, right, test or clash");

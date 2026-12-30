@@ -15,6 +15,7 @@ Confidence: **C** measured by the owner, with calipers, **O** given by the owner
 | Foam bottom to the top of the metal edge | 60.4 | C, from 64.00 - 3.6 |
 | Fillet along the inside corner under the lip | 2.75 radius | C |
 | Clearance under the lip | 0.2 | G |
+| Magnet pockets | 12.3 across, 2.1 deep | O for the magnets, G for the play |
 | Depth in front of the case | 61.0 | M, follows from the height |
 | Slope | 35.7 degrees from horizontal | M |
 | Front face | 80.0 degrees from horizontal (leans back 10.0), 23.0 tall | M |
@@ -32,25 +33,42 @@ The sections show the case as plain blocks.
 - **Plexi:** 393 wide (C) on a case of 406.4, so about 6.7 of metal shows at each side. The wrist rest is as wide as the case.
 - **Front top edge:** rounded, 2.75 radius (C). The fillet under the lip follows it along the whole width. A fillet larger than the case's own
   radius would keep the back from sitting flat.
-- The front plate is set back behind the lid's edge. How far was not measured. The wrist rest touches the lid's edge.
+- **Front:** flat, clean bare steel, nothing on it (O). The recessed panel in the video, with the dime on it, is the left side of the case.
 
-## Measuring from the video (M)
-No case dimension in the model comes from the video any more. Scale: the dime, 17.91 across, about 264 px. The bare metal then measures 57.4 against 57.15.
+## Magnets
+12 x 2.0 neodymium discs (O), glued into pockets in the back, against the front of the case.
 
-The calipers replaced the other figures, and show how far to trust the video:
+| Gap to the steel | One magnet | Four | Six |
+|---|---|---|---|
+| 0, bare steel | 1.4 kg | 5.6 | 8.4 |
+| 0.1, the depth the pocket leaves | 1.1 kg | 4.5 | 6.8 |
+| 0.2, with some paint too | 1.0 kg | 3.9 | 5.8 |
+| 0.5, a poor fit | 0.7 kg | 2.7 | 4.1 |
 
-| Item | Video | Calipers |
-|---|---|---|
-| Foam bottom to the metal edge | 61.45 | 60.4 |
-| Metal edge to plexi top | 3.35 | 3.6 |
-| Case front to the plexi | 3.7 | 8.8 |
-| Radius of the front top edge | 0.5 | 2.75 |
+- **Where from:** two shops list 1.27 kg [3] and 1.51 kg [4] for an N35 magnet of this size (W); the table starts from their middle. The drop
+  with the gap is calculated from the field of a magnetized disc and its mirror image in thick steel. The case is thinner steel, so real
+  figures may be lower. The grade of the owner's magnets is not known.
+- **What they have to do (G):** not much. The lip rests on the case and carries the weight, about 0.3 kg, and the weight swings the bottom
+  toward the case. The magnets resist wrists dragging the rest toward the player, guessed at up to 2 kg, and sideways.
+- **Sideways is the weak direction:** magnets hold there only by friction, about a fifth of the pull (G). Four give about 0.8 kg, six 1.2.
+- **Decision: six pockets, three per half.** Four would do with a good fit. Six still pull about 4 kg if the fit is poor, and leave each half with
+  a magnet near the joint, where it could otherwise open up.
+- **Position:** 38 above the table, on the flat part of the steel, and 25, 101.6 and 178.2 from each outer end. High enough to resist a
+  pull at the top of the slope, and not so high that the bottom could swing out easily.
+- **Not for carrying:** do not lift the stick by the wrist rest.
 
-- The setback was worked out from how the plexi's apparent height changed as the camera moved. The camera's height and distance were
-  estimates, and evidently wrong. Do not take case dimensions from the video.
-- The foam read about 4.3 thick, against 3.25. Why is not known.
+## Joint (G)
+- A tapered tenon on the left half, 14 long, in a socket in the right half. Each side leans in by 0.7, so it centers itself.
+- 0.15 of play per side, taken up by six ribs that overlap the socket by 0.05. Checked by intersecting the two halves: without the ribs nothing
+  overlaps, and with them only the ribs do (0.17 cubic mm each).
+- Walls of 10 around the socket, so it stays clear of the magnet pockets (2.1 deep).
+- Both parts print with the joint up, so neither has an overhang to support.
 
-Not corrected: the dime's face is 1.35 nearer the camera than the plate it lies on.
+## The video
+`IMG_2546.MOV` shows the **left side** of the case, with the front along the right edge of the picture (O). These notes first took that side for the
+front, which is why the setback of the plexi came out as 3.7 and the edge radius as 0.5: both were read off the wrong edges.
+Read correctly, the plexi ends about 9 from the front (8.8 with calipers) and the top front edge has a radius of 3.65 (2.75 measured).
+All case dimensions in the model are the owner's.
 
 ## Hori profile (M)
 From `hori-fighting-edge-profile-view.jpg`, a square-on side view. Edges found to a fraction of a pixel; the slope and the front face
@@ -77,4 +95,6 @@ Left out: the rubber feet, the small screw hole in the front face, and the seams
 ## Sources
 1. Shop listing, "16 cases": https://shop.app/products/5140979941510/16-cases (seen only as a search summary; the page would not load)
 2. Focus Attack, blank plexi cover for the AFS 16" Noir: https://focusattack.com/blank-plexi-cover-for-allfightsticks-16-noir-panel
-3. The owner's video and Hori photos: `IMG_2546.MOV`, `hori-fighting-edge-profile-view.jpg`, `003_...jpg`, `FE4_...jpg`. Not in the repository.
+3. Radial Magnet, N35 disc 12 x 2, 2.80 lb: https://radialmagnet.com/our-magnets/neodymium-magnet-disk-n35-12mm-x-2mma/ (search summary only)
+4. RS Components, Eclipse magnet 12 x 2, 1.51 kg: https://uk.rs-online.com/web/p/neodymium-magnets/8734978 (search summary only)
+5. The owner's video and Hori photos: `IMG_2546.MOV`, `hori-fighting-edge-profile-view.jpg`, `003_...jpg`, `FE4_...jpg`. Not in the repository.
