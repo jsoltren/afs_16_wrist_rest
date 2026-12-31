@@ -8,15 +8,18 @@ Confidence: **C** measured by the owner, with calipers, **O** given by the owner
 ## Dimensions used
 | Item | Value | From |
 |---|---|---|
-| Width | 406.4 (16.00"); each half 203.2 (8.00") | O, W [1] |
+| Width | 394; each half 197 | O, to match the plexi |
+| Width of the case | 406.4 (16.00") | O, W [1] |
+| Plexi on the owner's stick | 1.5 | O |
 | Metal edge to plexi top | 3.6 | C |
+| Metal edge to the top of the bare panel | 2.1 | 3.6 - 1.5 |
 | Lip: case front back to the plexi | 8.3 | O: 8.8 with calipers, but the printed lip was about 0.5 too deep |
 | Height, foam bottom to plexi top | 64.00 | C |
 | Foam bottom to the top of the metal edge | 60.4 | C, from 64.00 - 3.6 |
 | Fillet along the inside corner under the lip | 2.75 radius | C |
 | Clearance under the lip | 0.2 | G |
 | Magnet pockets | 12.3 across, 2.1 deep | O for the magnets, G for the play |
-| Depth in front of the case | 61.0 | M, follows from the height |
+| Depth in front of the case | 61.0 with 1.5 plexi | M, follows from the height |
 | Slope | 35.7 degrees from horizontal | M |
 | Front face | 80.0 degrees from horizontal (leans back 10.0), 23.0 tall | M |
 | Angle between the slope and the front face, inside | 135.7 degrees | from the two above |
@@ -25,13 +28,26 @@ Confidence: **C** measured by the owner, with calipers, **O** given by the owner
 
 ![Sections through the wrist rest and the case](docs/section.png)
 
-The sections show the case as plain blocks.
+The sections show the case as plain blocks, and the version for 1.5 plexi.
+
+## Plexi thickness
+Some sticks have no plexi, some 1.5, some 3.0 (O). `plexi` sets the lip height; the foam and the metal edge stay where they are.
+
+| Plexi | Lip top above the metal | Lip thickness | Height |
+|---|---|---|---|
+| none | 2.1 | 1.9 | 62.5 |
+| 1.5 | 3.6 | 3.4 | 64.0 |
+| 3.0 | 5.1 | 4.9 | 65.5 |
+
+- Only 1.5 is measured. The others assume the same panel, with its edge in the same place as the plexi's (G).
+- The Hori profile scales with the height, so the angles stay the same and the depth changes by about 1.4 each way. Halves for different plexi do not match.
 
 ## The case
 - **Steel** (O). Newer AFS 16 cases are aluminum (O). That explains the sources: Focus Attack [2] says steel, a shop listing [1] says
   aluminum body with a steel bottom panel. Magnets do not stick to an aluminum front.
 - 2.25" (57.15) is the metal box only. The 3.6 of panel and plexi (C) adds to it, and the foam makes up the rest of the 64.00: 3.25.
-- **Plexi:** 393 wide (C) on a case of 406.4, so about 6.7 of metal shows at each side. The wrist rest is as wide as the case.
+- **Plexi:** 393 wide (C) on a case of 406.4, so about 6.7 of metal shows at each side. The wrist rest is 394 (O), so centered
+  it leaves 6.2 at each side.
 - **Front top edge:** rounded, 2.75 radius (C). The fillet under the lip follows it along the whole width. A fillet larger than the case's own
   radius would keep the back from sitting flat.
 - **Front:** flat, clean bare steel, nothing on it (O). The recessed panel in the video, with the dime on it, is the left side of the case.
@@ -53,7 +69,7 @@ The sections show the case as plain blocks.
   toward the case. The magnets resist wrists dragging the rest toward the player, guessed at up to 2 kg, and sideways.
 - **Sideways is the weak direction:** magnets hold there only by friction, about a fifth of the pull (G). Four give about 0.8 kg, six 1.2, eight 1.6.
 - **Decision: eight, four per half** (O). Four would do with a good fit; eight still pull over 5 kg if the fit is poor.
-- **Position:** 38 above the table, on the flat part of the steel, and 25, 76, 127 and 178 from each outer end. High enough to resist a
+- **Position:** 38 above the table, on the flat part of the steel, and 22, 73, 124 and 175 from each outer end. High enough to resist a
   pull at the top of the slope, and not so high that the bottom could swing out easily.
 - **Not for carrying:** do not lift the stick by the wrist rest. It weighs 9.2 lb (O), and lifting it level would take about 20 magnets just to
   break even (G): they hold sideways only by friction, and the stick's weight pries the top open.

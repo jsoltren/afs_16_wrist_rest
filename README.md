@@ -1,19 +1,30 @@
 # Wrist rest for the AllFightSticks 16" case
 
-A wrist rest with the front profile of the Hori Fighting Edge, as wide as the case. The top goes over the front metal edge and butts
-against the plexiglass, level with it. The bottom is level with the foam pad. It comes in two halves that plug together, and magnets hold it to
+A wrist rest with the front profile of the Hori Fighting Edge, 394 mm wide to match the plexi. The top goes over the front metal edge and butts
+against the plexiglass, level with it. There is a version for each plexi: none, 1.5 mm and 3.0 mm. The bottom is level with the foam pad. It comes in two halves that plug together, and magnets hold it to
 the steel front of the case. **One demo has been printed**; the joint and the lip were adjusted from it, and that version has not been printed yet. Where the numbers come from is in [RESEARCH.md](RESEARCH.md).
 
 ![Section through the wrist rest and the case](docs/section.png)
 ![The two halves](docs/halves.png)
 
-| File | What it is |
+**Pick the folder for your plexi.** Use both halves from the same folder: the profiles differ, so halves from different folders do not match.
+
+| Your plexi | Folder | Lip top above the metal edge | Height |
+|---|---|---|---|
+| none | `plexi-0/` | 2.1 mm | 62.5 mm |
+| 1.5 mm | `plexi-1.5/` | 3.6 mm | 64.0 mm |
+| 3.0 mm | `plexi-3.0/` | 5.1 mm | 65.5 mm |
+
+The 1.5 mm version comes from measurements. The other two are calculated from it.
+
+| File in each folder (names end in the plexi thickness) | What it is |
 |---|---|
-| `afs16-wrist-rest-left.stl` | left half, 8.00" wide plus a 14 mm tenon |
-| `afs16-wrist-rest-right.stl` | right half, 8.00" wide, with the socket |
-| `fit-test.stl` | two short slices with the tenon, the socket and one magnet pocket, to check every fit first |
-| `afs16-wrist-rest.stl` | one piece, 16.00" (406.4 mm) wide, for a printer that can take it |
-| `afs16-wrist-rest.scad` | parametric source |
+| `afs16-wrist-rest-left-*.stl` | left half, 197 mm wide plus a 14 mm tenon |
+| `afs16-wrist-rest-right-*.stl` | right half, 197 mm wide, with the socket |
+| `fit-test-*.stl` | two short slices with the tenon, the socket and one magnet pocket, to check every fit first |
+| `afs16-wrist-rest-*.stl` | one piece, 394 mm wide, for a printer that can take it |
+
+`afs16-wrist-rest.scad` is the parametric source.
 
 Left and right are as seen by the player.
 
@@ -21,7 +32,7 @@ Left and right are as seen by the player.
 magnets do not stick to those.
 
 ## 1. Print the fit test
-`fit-test.stl` takes 45 minutes and 29 g. Check three things:
+`fit-test-*.stl` takes 45 minutes and 29 g. Check three things:
 
 | Check | If not | Change | Now |
 |---|---|---|---|
@@ -29,8 +40,8 @@ magnets do not stick to those.
 | | loose or wobbles | `joint_play`, smaller | 0.10 |
 | **Magnet:** drops in and sits just below the surface | too tight | `pocket_play`, larger | 0.3 |
 | | sticks out | `pocket_sink`, larger | 0.1 |
-| **Case:** top level with the plexi | too high or low | `height`: foam bottom to plexi top | 64.0 |
-| lip clears the metal, bottom on the table | lip rests on the metal | `stack`: metal edge to plexi top, smaller | 3.6 |
+| **Case:** top level with the plexi | too high or low | `plexi`: your thickness, any value | 1.5 |
+| lip clears the metal, bottom on the table | lip rests on the metal | `metal_top`: foam bottom to metal edge, larger | 60.4 |
 | lip meets the plexi as the back meets the case | hits first, or stops short | `lip`: smaller if it hits first, larger if it stops short | 8.3 |
 | back sits flat against the steel | inside corner catches | `edge_r`: fillet under the lip, smaller | 2.75 |
 
@@ -39,10 +50,15 @@ Change the numbers at the top of the `.scad`, then export again.
 The top edge under the wrist has a 4 mm radius. For a softer edge, raise `crest_r`: 10 gives a rounded band about 6 mm wide.
 
 ## 2. Export
-    openscad -o afs16-wrist-rest-left.stl -D 'part="left"' afs16-wrist-rest.scad
-    openscad -o afs16-wrist-rest-right.stl -D 'part="right"' afs16-wrist-rest.scad
-    openscad -o fit-test.stl -D 'part="test"' afs16-wrist-rest.scad
-    openscad -o afs16-wrist-rest.stl afs16-wrist-rest.scad
+    for p in 0 1.5 3.0; do
+      mkdir -p plexi-$p
+      openscad -o plexi-$p/afs16-wrist-rest-left-$p.stl -D 'part="left"' -D plexi=$p afs16-wrist-rest.scad
+      openscad -o plexi-$p/afs16-wrist-rest-right-$p.stl -D 'part="right"' -D plexi=$p afs16-wrist-rest.scad
+      openscad -o plexi-$p/fit-test-$p.stl -D 'part="test"' -D plexi=$p afs16-wrist-rest.scad
+      openscad -o plexi-$p/afs16-wrist-rest-$p.stl -D plexi=$p afs16-wrist-rest.scad
+    done
+
+For another thickness, set `plexi` to it.
 
 `part="clash"` exports only what overlaps when the halves are together. It should be six slivers, the ribs.
 
@@ -50,6 +66,7 @@ The top edge under the wrist has a 4 mm radius. For a softer edge, raise `crest_
 **Print them the way the STLs stand**, joint end up. Nothing needs supports, and the slope has no stair-steps. They are tall, so add a brim.
 
 Estimates from Bambu Studio 2.9.2 for a Bambu X1C: 0.20mm Standard, 0.4 mm nozzle, Bambu PLA Basic, 15% infill, no supports.
+Made for the first version, whose halves were 6 mm wider, with 1.5 mm plexi. The current ones should take slightly less.
 
 | Part | Time | Plastic |
 |---|---|---|

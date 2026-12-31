@@ -4,9 +4,11 @@
 
 part = "full";         // [full, left, right, test, clash]  left, right and test stand on end, ready to print
 
-width     = 16 * 25.4; // 16.00", the full width of the case; a half is 8.00"
-height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipers)
-stack     = 3.6;       // top of the metal edge to the top of the plexi (calipers)
+plexi     = 1.5;       // [0, 1.5, 3.0]  thickness of your plexi, 0 for none: sets the height of the lip
+
+width     = 394;       // matches the plexi; the case is 406.4 (16.00"). A half is 197
+metal_top = 60.4;      // bottom of the foam pad to the top of the metal edge (calipers: 64.0 with 1.5 plexi, less 3.6)
+panel     = 2.1;       // top of the metal edge to the top of the bare panel (calipers: 3.6 with 1.5 plexi)
 lip       = 8.3;       // front of the case back to the lip's edge at the plexi: 8.8 by calipers, less 0.5 after a test print
 edge_r    = 2.75;      // fillet along the inside corner under the lip = radius of the case's front top edge (measured)
 crest_r   = 4;         // radius on the top edge, where the slope meets the flat top
@@ -18,7 +20,7 @@ magnet_t     = 2.0;    // magnet thickness
 pocket_play  = 0.3;    // added to the diameter
 pocket_sink  = 0.1;    // how far the magnet sits below the back face, for glue
 magnet_z     = 38;     // height of the magnet centers
-magnet_x     = [25, 76, 127, 178];  // from the outer end of each half: 4 per half, 8 in all
+magnet_x     = [22, 73, 124, 175];  // from the outer end of each half: 4 per half, 8 in all
 
 // Joint: a tapered tenon on the left half, a socket in the right half
 tenon_len    = 14;
@@ -27,7 +29,8 @@ tenon_taper  = 0.7;    // how much each side leans in over the length
 joint_play   = 0.10;   // gap per side when seated     ** raise this if the test joint will not close **
 rib          = 0.2;    // height of the small ribs on the tenon that take up the gap
 
-metal_top = height - stack;   // bottom of the foam pad to the top of the metal edge
+stack  = panel + plexi;       // top of the metal edge to the top of the lip
+height = metal_top + stack;   // the whole profile scales with this, so its angles stay the same
 
 // Hori profile, in pixels of hori-fighting-edge-profile-view.jpg
 px_top    = 396.8;    // top surface
@@ -121,7 +124,7 @@ module right_half_unmirrored(length, magnets) {
 }
 module right_half(length, magnets) { mirror([1, 0, 0]) right_half_unmirrored(length, magnets); }
 
-echo(height = height, metal_top = metal_top, depth_in_front = -toe[0], lip_thickness = stack - clearance,
+echo(plexi = plexi, height = height, metal_top = metal_top, depth_in_front = -toe[0], lip_thickness = stack - clearance,
      nose_height = nose[1], front_angle = front_angle,
      slope_angle = slope_angle);
 
@@ -131,5 +134,5 @@ else if (part == "left")  left_half(half, magnet_x);
 else if (part == "right") right_half(half, magnet_x);
 else if (part == "test") { left_half(6, []); translate([25, 0, 0]) right_half(18, [9]); }
 else if (part == "clash") // what overlaps when the halves are together: should be slivers of rib only
-    intersection() { left_half(half, []); translate([0, 0, width]) mirror([0, 0, 1]) right_half_unmirrored(half, []); }
+    intersection() { left_half(half, []); translate([0, 0, width + 0.001]) mirror([0, 0, 1]) right_half_unmirrored(half, []); }
 else assert(false, "part must be full, left, right, test or clash");
