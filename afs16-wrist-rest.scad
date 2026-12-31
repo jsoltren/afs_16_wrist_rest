@@ -7,7 +7,7 @@ part = "full";         // [full, left, right, test, clash]  left, right and test
 width     = 16 * 25.4; // 16.00", the full width of the case; a half is 8.00"
 height    = 64.0;      // bottom of the foam pad to the top of the plexi (calipers)
 stack     = 3.6;       // top of the metal edge to the top of the plexi (calipers)
-lip       = 8.8;       // front of the case back to the edge of the plexi (calipers)
+lip       = 8.3;       // front of the case back to the lip's edge at the plexi: 8.8 by calipers, less 0.5 after a test print
 edge_r    = 2.75;      // fillet along the inside corner under the lip = radius of the case's front top edge (measured)
 crest_r   = 4;         // radius on the top edge, where the slope meets the flat top
 clearance = 0.2;       // gap between the lip and the metal
@@ -24,7 +24,7 @@ magnet_x     = [25, 76, 127, 178];  // from the outer end of each half: 4 per ha
 tenon_len    = 14;
 tenon_inset  = 10;     // wall around the socket
 tenon_taper  = 0.7;    // how much each side leans in over the length
-joint_play   = 0.15;   // gap per side when seated     ** raise this if the test joint will not close **
+joint_play   = 0.10;   // gap per side when seated     ** raise this if the test joint will not close **
 rib          = 0.2;    // height of the small ribs on the tenon that take up the gap
 
 metal_top = height - stack;   // bottom of the foam pad to the top of the metal edge

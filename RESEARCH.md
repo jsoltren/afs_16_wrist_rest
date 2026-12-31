@@ -10,7 +10,7 @@ Confidence: **C** measured by the owner, with calipers, **O** given by the owner
 |---|---|---|
 | Width | 406.4 (16.00"); each half 203.2 (8.00") | O, W [1] |
 | Metal edge to plexi top | 3.6 | C |
-| Lip: case front back to the plexi | 8.8 | C |
+| Lip: case front back to the plexi | 8.3 | O: 8.8 with calipers, but the printed lip was about 0.5 too deep |
 | Height, foam bottom to plexi top | 64.00 | C |
 | Foam bottom to the top of the metal edge | 60.4 | C, from 64.00 - 3.6 |
 | Fillet along the inside corner under the lip | 2.75 radius | C |
@@ -60,8 +60,8 @@ The sections show the case as plain blocks.
 
 ## Joint (G)
 - A tapered tenon on the left half, 14 long, in a socket in the right half. Each side leans in by 0.7, so it centers itself.
-- 0.15 of play per side, taken up by six ribs that overlap the socket by 0.05. Checked by intersecting the two halves: without the ribs nothing
-  overlaps, and with them only the ribs do (0.17 cubic mm each).
+- 0.10 of play per side, taken up by six ribs that overlap the socket by 0.10. The demo print had 0.15 and 0.05, and was slightly loose (O). Checked by intersecting the two halves: without the ribs nothing
+  overlaps, and with them only the ribs do (about 0.5 cubic mm each).
 - Walls of 10 around the socket, so it stays clear of the magnet pockets (2.1 deep).
 - Both parts print with the joint up, so neither has an overhang to support.
 
@@ -88,7 +88,7 @@ Product photo: [ArcadeShock.com](https://arcadeshock.com). The red outline is ad
 
 - **One scale for both directions**, so angles and proportions are the Hori's. The Hori's body height (385.6 px) becomes 64.0.
 - **The flat strip is the one difference.** On the Hori it is 3.8 deep at this scale, and ends against the metal top panel. Here it has to reach over
-  8.8 of case, so it is 8.8 deep. The slope starts at the front of the case: any farther back and it would cut into the lip.
+  8.3 of case, so it is 8.3 deep. The slope starts at the front of the case: any farther back and it would cut into the lip.
 - **The top edge is rounded**, 4 radius, unlike the Hori's: many Hori users complain that it is sharp there (O). The angle is shallow, so the rounded band is only
   about 2.5 wide.
 - The two photos from above (`003_...jpg`, `FE4_...jpg`) show the same flat faces and sharp crease. They were compared by eye, not measured.

@@ -2,7 +2,7 @@
 
 A wrist rest with the front profile of the Hori Fighting Edge, as wide as the case. The top goes over the front metal edge and butts
 against the plexiglass, level with it. The bottom is level with the foam pad. It comes in two halves that plug together, and magnets hold it to
-the steel front of the case. **Nothing has been test-printed yet.** Where the numbers come from is in [RESEARCH.md](RESEARCH.md).
+the steel front of the case. **One demo has been printed**; the joint and the lip were adjusted from it, and that version has not been printed yet. Where the numbers come from is in [RESEARCH.md](RESEARCH.md).
 
 ![Section through the wrist rest and the case](docs/section.png)
 ![The two halves](docs/halves.png)
@@ -25,13 +25,13 @@ magnets do not stick to those.
 
 | Check | If not | Change | Now |
 |---|---|---|---|
-| **Joint:** pushes together by hand, faces touching, no wobble | will not close | `joint_play`, larger | 0.15 |
-| | wobbles | `rib`, larger | 0.2 |
+| **Joint:** pushes together by hand, faces touching, no wobble | will not close | `joint_play`, larger | 0.10 |
+| | loose or wobbles | `joint_play`, smaller | 0.10 |
 | **Magnet:** drops in and sits just below the surface | too tight | `pocket_play`, larger | 0.3 |
 | | sticks out | `pocket_sink`, larger | 0.1 |
 | **Case:** top level with the plexi | too high or low | `height`: foam bottom to plexi top | 64.0 |
 | lip clears the metal, bottom on the table | lip rests on the metal | `stack`: metal edge to plexi top, smaller | 3.6 |
-| lip meets the plexi as the back meets the case | hits first, or stops short | `lip`: case front to plexi edge | 8.8 |
+| lip meets the plexi as the back meets the case | hits first, or stops short | `lip`: smaller if it hits first, larger if it stops short | 8.3 |
 | back sits flat against the steel | inside corner catches | `edge_r`: fillet under the lip, smaller | 2.75 |
 
 Change the numbers at the top of the `.scad`, then export again.
